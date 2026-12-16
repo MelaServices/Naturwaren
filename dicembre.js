@@ -1,12 +1,13 @@
 "use strict";
 // Console Amazon Ads, Italia, 16/12. Centesimi interi per evitare arrotondamenti sui totali.
 const ads = [
-  ["Difese adulti", [4678,30440,34,190], [2597,21758,24,95]],
-  ["Kids · gola e difese", [7529,35655,58,323], [7550,42502,67,300]],
-  ["Gola e tosse adulti", [5029,14380,17,194], [4629,21790,26,187]],
-  ["Piedi · difesa marchio", [15062,56627,67,266], [15004,51141,57,231]],
-  ["Piedi · parole esatte", [7554,23340,29,119], [7521,21162,26,114]]
+  ["Difese adulti", [4678,30440,34,190], [2597,21758,24,95], [8402,63982,67,322]],
+  ["Kids · gola e difese", [7529,35655,58,323], [7550,42502,67,300], [15010,65846,105,634]],
+  ["Gola e tosse adulti", [5029,14380,17,194], [4629,21790,26,187], [8630,28234,33,334]],
+  ["Piedi · difesa marchio", [15062,56627,67,266], [15004,51141,57,231], [30053,108267,123,520]],
+  ["Piedi · parole esatte", [7554,23340,29,119], [7521,21162,26,114], [15071,41509,51,229]]
 ];
+const periods = ["1–15 nov","1–15 dic","1–30 nov"];
 const money = new Intl.NumberFormat("it-IT", {style:"currency",currency:"EUR"});
 const decimal = new Intl.NumberFormat("it-IT", {minimumFractionDigits:2,maximumFractionDigits:2});
 const format = (key,n) => ["sales","spend"].includes(key) ? money.format(n/100) :
@@ -16,10 +17,10 @@ const campaigns = ads.map(([name,...periods])=>({
 }));
 const table = document.querySelector("#ad-rows");
 for (const {name,metrics} of campaigns) {
-  for (const i of [1,0]) {
+  for (const i of [2,0,1]) {
     const row=table.insertRow();
     row.insertCell().textContent=name;
-    row.insertCell().textContent=i?"1–15 dic":"1–15 nov";
+    row.insertCell().textContent=periods[i];
     for (const key of ["spend","clicks","orders","sales","roas"]) {
       row.insertCell().textContent=format(key, metrics[i][key]);
     }
@@ -29,7 +30,7 @@ const measure=document.getElementById("measure");
 function render(){
   const key=measure.value;
   const rows=[...campaigns].sort((a,b)=>b.metrics[1][key]-a.metrics[1][key]);
-  const max=Math.max(...rows.flatMap(row=>row.metrics.map(m=>m[key])));
+  const max=Math.max(...rows.flatMap(row=>row.metrics.slice(0,2).map(m=>m[key])));
   const bars=document.getElementById("bars");
   bars.replaceChildren();
   for(const {name, metrics} of rows){
