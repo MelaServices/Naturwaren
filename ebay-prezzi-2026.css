@@ -66,10 +66,17 @@ section[id], details[id] { scroll-margin-block-start: 16px; }
 .report-download { font-size: 14px; font-weight: 720; }
 .report-lead { max-width: 76ch; }
 .recommendations { margin-block-start: 23px; }
-.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-block: 12px 20px; }
-.decisions div { border-block-start: 2px solid var(--line); padding-block-start: 9px; }
-.decisions dt { color: var(--green); font-size: 15px; font-weight: 720; }
-.decisions dd { margin-block-start: 4px; font-size: 14px; }
+.bundle-proposal { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 16px 30px; border-block: 1px solid var(--line); padding-block: 20px; margin-block: 20px 14px; }
+.bundle-proposal h3, .pilot-plan h3, .client-decisions h3 { margin-block: 4px 8px; font-size: 21px; }
+.bundle-proposal-copy > p:not(.eyebrow, .method) { font-size: 14px; }
+.bundle-changes { display: grid; gap: 6px; margin-block: 12px; }
+.bundle-changes div { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 8px; padding-block-start: 6px; border-block-start: 1px solid var(--line); }
+.bundle-changes dt { color: var(--green); font-size: 14px; font-weight: 720; }
+.bundle-changes dd { font-size: 14px; }
+.bundle-proposal-visual { margin: 0; min-width: 0; }
+.bundle-proposal-visual img { width: 100%; height: auto; }
+.client-decisions { border-inline-start: 3px solid var(--green); background: var(--quiet); margin-block-start: 22px; padding: 12px 16px; }
+.client-decisions ol { display: grid; gap: 6px; padding-inline-start: 20px; font-size: 14px; }
 .strategy-table { margin-block-start: 10px; }
 .strategy-table th:first-child { width: 21%; }
 .strategy-table td { vertical-align: top; }
@@ -170,7 +177,7 @@ table small { display: block; font-size: 11px; font-weight: 400; color: var(--mu
   .bundle-table td, .bundle-table th { padding: 7px 4px; font-size: 12px; }
   .bundle-table small { font-size: 10px; }
   .pilot-checks { grid-template-columns: 1fr; }
-  .decisions { grid-template-columns: 1fr; }
+  .bundle-proposal { grid-template-columns: 1fr; }
   .strategy-table { min-width: 560px; }
 }
 
