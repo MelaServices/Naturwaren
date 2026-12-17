@@ -65,6 +65,17 @@ section[id], details[id] { scroll-margin-block-start: 16px; }
 .report-heading .eyebrow { margin: 0 0 6px; font-size: 12px; }
 .report-download { font-size: 14px; font-weight: 720; }
 .report-lead { max-width: 76ch; }
+.recommendations { margin-block-start: 23px; }
+.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-block: 12px 20px; }
+.decisions div { border-block-start: 2px solid var(--line); padding-block-start: 9px; }
+.decisions dt { color: var(--green); font-size: 15px; font-weight: 720; }
+.decisions dd { margin-block-start: 4px; font-size: 14px; }
+.strategy-table { margin-block-start: 10px; }
+.strategy-table th:first-child { width: 21%; }
+.strategy-table td { vertical-align: top; }
+.evidence-limit { margin-block-start: 10px; }
+.evidence-limit summary { cursor: pointer; font-size: 14px; font-weight: 700; }
+.evidence-limit p { margin-block-start: 6px; max-width: 85ch; font-size: 13px; color: var(--muted); }
 .pilot-plan { margin-block-start: 23px; }
 .pilot-plan > p { margin-block: 5px 13px; font-size: 14px; color: var(--muted); }
 .pilot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -159,6 +170,8 @@ table small { display: block; font-size: 11px; font-weight: 400; color: var(--mu
   .bundle-table td, .bundle-table th { padding: 7px 4px; font-size: 12px; }
   .bundle-table small { font-size: 10px; }
   .pilot-checks { grid-template-columns: 1fr; }
+  .decisions { grid-template-columns: 1fr; }
+  .strategy-table { min-width: 560px; }
 }
 
 @media print {
