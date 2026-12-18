@@ -53,3 +53,47 @@ function render(){
 }
 measure.addEventListener("change",render);
 render();
+
+const channel = document.getElementById("annual-channel");
+const activity = document.getElementById("annual-activity");
+const annualRows = document.getElementById("annual-campaign-rows");
+const annualTotal = document.getElementById("annual-campaign-total");
+const annualCount = document.getElementById("annual-campaign-count");
+const campaignType = {SP:"Sponsored Products", SB:"Sponsored Brands", SD:"Sponsored Display"};
+
+function annualRow(label, spend, sales, orders, meta) {
+  const row = document.createElement("tr");
+  const heading = document.createElement("th");
+  heading.scope = "row";
+  heading.textContent = label;
+  if (meta) {
+    const detail = document.createElement("small");
+    detail.textContent = meta;
+    heading.append(detail);
+  }
+  row.append(heading);
+  for (const value of [format("spend",spend), format("sales",sales), orders, spend > 0 ? format("roas",sales / spend) : "—"]) {
+    row.insertCell().textContent = value;
+  }
+  return row;
+}
+
+function renderAnnualCampaigns() {
+  if (typeof annualAdsCampaigns === "undefined") {
+    annualCount.textContent = "Dettaglio campagne non disponibile al momento.";
+    return;
+  }
+  const profile = annualAdsCampaigns[channel.value];
+  const shown = activity.checked
+    ? profile.filter(([, , , , spend, sales, orders, delivered]) => spend || sales || orders || delivered)
+    : profile;
+  annualRows.replaceChildren(...shown.map(([name, status, type, start, spend, sales, orders]) =>
+    annualRow(name, spend, sales, orders, `${campaignType[type] || type} · ${status} · Dal ${start}`)));
+  const totals = profile.reduce((a, row) => a.map((n, i) => n + row[i + 4]), [0, 0, 0]);
+  annualTotal.replaceChildren(annualRow("Totale profilo", ...totals));
+  annualCount.textContent = `${shown.length} di ${profile.length} campagne · 1 gen–18 dic 2026`;
+}
+
+channel.addEventListener("change", renderAnnualCampaigns);
+activity.addEventListener("change", renderAnnualCampaigns);
+renderAnnualCampaigns();
