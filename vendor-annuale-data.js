@@ -31,15 +31,15 @@ const vendorAnnual = {
         4877751
       ],
       [
-        null,
+        4610442,
         4431329
       ],
       [
-        null,
+        3670465,
         4779226
       ],
       [
-        null,
+        4345539,
         5280736
       ],
       [
@@ -48,12 +48,12 @@ const vendorAnnual = {
       ],
       [
         2990550,
-        null
+        2720448
       ]
     ],
     "ytd":[
-      null,
-      null
+      49961229,
+      55266811
     ],
     "fullDecember2025":4356603,
     "full2025":56902966
@@ -73,7 +73,7 @@ const vendorAnnual = {
         8861896
       ],
       [
-        null,
+        3329020,
         7426367
       ],
       [
@@ -81,16 +81,16 @@ const vendorAnnual = {
         4913670
       ],
       [
-        null,
+        4855029,
         5310711
       ],
       [
-        null,
+        4817248,
         10453474
       ],
       [
-        null,
-        null
+        1638891,
+        3590027
       ],
       [
         7318248,
@@ -110,11 +110,11 @@ const vendorAnnual = {
       ]
     ],
     "ytd":[
-      null,
-      null
+      51005320,
+      82458935
     ],
     "fullDecember2025":7375298,
-    "full2025":null
+    "full2025":83220455
   },
   "invoices":{
     "quarters":[
