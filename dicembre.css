@@ -47,9 +47,7 @@ body.dec{--paper:#fbfcf9;--muted:#52645b;--compare:#a36a21;--green:#14533d}
 .dec .findings p{color:var(--ink)}
 .dec .campaign-roas{margin-bottom:20px}
 .campaign-controls{display:flex;align-items:end;gap:14px 20px;flex-wrap:wrap}
-.campaign-controls label{font-size:14px}
-.campaign-controls label:first-child{display:grid;gap:5px}
-.campaign-controls label:last-child{display:flex;align-items:center;gap:7px;min-height:44px}
+.campaign-controls label{display:grid;gap:5px;font-size:14px}
 .dec .campaign-table{max-height:430px}
 .campaign-table td,.campaign-table th{text-align:right}
 .campaign-table tbody th{min-width:215px;max-width:385px;overflow-wrap:anywhere}

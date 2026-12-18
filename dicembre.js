@@ -55,7 +55,6 @@ measure.addEventListener("change",render);
 render();
 
 const channel = document.getElementById("annual-channel");
-const activity = document.getElementById("annual-activity");
 const annualRows = document.getElementById("annual-campaign-rows");
 const annualTotal = document.getElementById("annual-campaign-total");
 const annualCount = document.getElementById("annual-campaign-count");
@@ -84,16 +83,12 @@ function renderAnnualCampaigns() {
     return;
   }
   const profile = annualAdsCampaigns[channel.value];
-  const shown = activity.checked
-    ? profile.filter(([, , , , spend, sales, orders, delivered]) => spend || sales || orders || delivered)
-    : profile;
-  annualRows.replaceChildren(...shown.map(([name, status, type, start, spend, sales, orders]) =>
+  annualRows.replaceChildren(...profile.map(([name, status, type, start, spend, sales, orders]) =>
     annualRow(name, spend, sales, orders, `${campaignType[type] || type} · ${status} · Dal ${start}`)));
   const totals = profile.reduce((a, row) => a.map((n, i) => n + row[i + 4]), [0, 0, 0]);
   annualTotal.replaceChildren(annualRow("Totale profilo", ...totals));
-  annualCount.textContent = `${shown.length} di ${profile.length} campagne · 1 gen–18 dic 2026`;
+  annualCount.textContent = `${profile.length} campagne · 1 gen–18 dic 2026`;
 }
 
 channel.addEventListener("change", renderAnnualCampaigns);
-activity.addEventListener("change", renderAnnualCampaigns);
 renderAnnualCampaigns();
