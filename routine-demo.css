@@ -56,12 +56,6 @@
 .bb-roadmap strong{color:var(--ink);font-size:16px;line-height:1.4}
 .bb-roadmap strong span{display:inline-block;margin-left:5px;color:#23486c;font-size:12px;font-weight:700;background:#eaf1f8;padding:1px 7px;border-radius:4px}
 .bb-roadmap p:not(.bb-kicker){font-size:14px;color:var(--muted);margin:4px 0 0}
-.bb-before{width:min(980px,calc(100% - 28px));max-height:calc(100dvh - 26px);padding:17px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);overflow:auto}
-.bb-before::backdrop{background:rgba(16,31,24,.76)}
-.bb-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bb-dialog-head h2{margin:4px 0 12px;font-size:25px}
-.bb-before img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.bb-before p:last-child{margin:10px 0 0}
 @media(min-width:1050px){.bb-product{min-height:405px}.bb-choice{max-width:480px}}
 @media(max-width:850px){.bb-intro h1{font-size:43px}.bb-product{gap:0 20px}.bb-steps{gap:12px}.bb-step h3{font-size:19px}}
 @media(max-width:640px){
